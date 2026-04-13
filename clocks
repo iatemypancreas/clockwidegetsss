@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <link href="https://fonts.googleapis.com/css2?family=Varela+Round&display=swap" rel="stylesheet">
+  <style>
+    /* 🎨 여기서 색상과 이미지를 커스텀하세요! */
+    :root {
+      --bg-color: #B5E3EF; /* 위젯 배경색 (현재 하늘색) */
+      --text-color: #FFFFFF; /* 글자색 */
+      
+      /* 아래 URL을 원하는 이미지 링크로 바꾸세요 */
+      --profile-img: url('https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=200&q=80');
+    }
+
+    body {
+      margin: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      background-color: transparent; /* 노션 배경에 스며들도록 투명하게 */
+      font-family: 'Varela Round', sans-serif; /* 동글동글한 폰트 */
+    }
+
+    .widget {
+      background-color: var(--bg-color);
+      border-radius: 35px;
+      display: flex;
+      align-items: center;
+      padding: 20px 40px 20px 20px;
+      gap: 20px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+      min-width: 350px;
+    }
+
+    .profile-container {
+      position: relative;
+    }
+
+    .profile-pic {
+      width: 100px;
+      height: 100px;
+      border-radius: 50%;
+      background-image: var(--profile-img);
+      background-size: cover;
+      background-position: center;
+      border: 5px solid white;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+
+    .heart-badge {
+      position: absolute;
+      bottom: -5px;
+      right: -5px;
+      background-color: var(--bg-color);
+      color: white;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 3px solid white;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: 16px;
+    }
+
+    .info-container {
+      display: flex;
+      flex-direction: column;
+      color: var(--text-color);
+    }
+
+    .time-container {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+    }
+
+    .time {
+      font-size: 4.5rem;
+      font-weight: bold;
+      line-height: 1;
+      letter-spacing: -2px;
+    }
+
+    .ampm {
+      font-size: 1.5rem;
+      font-weight: bold;
+    }
+
+    .date-container {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1.1rem;
+      letter-spacing: 1.5px;
+      margin-top: 5px;
+    }
+
+    .decorations {
+      font-size: 0.9rem;
+      opacity: 0.8;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="widget">
+    <div class="profile-container">
+      <div class="profile-pic"></div>
+      <div class="heart-badge">🤍</div>
+    </div>
+    <div class="info-container">
+      <div class="time-container">
+        <span class="time" id="time">5:33</span>
+        <span class="ampm" id="ampm">PM</span>
+      </div>
+      <div class="date-container">
+        <span id="date">MON OCT 13</span>
+        <span class="decorations">₊˚ ♡</span>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function updateClock() {
+      const now = new Date();
+      
+      // 시간 포맷팅
+      let hours = now.getHours();
+      const minutes = now.getMinutes().toString().padStart(2, '0');
+      const ampm = hours >= 12 ? 'PM' : 'AM';
+      hours = hours % 12;
+      hours = hours ? hours : 12; 
+
+      // 날짜 포맷팅
+      const days = ['SUN', 'MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT'];
+      const months = ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC'];
+      const dayName = days[now.getDay()];
+      const monthName = months[now.getMonth()];
+      const date = now.getDate();
+
+      // 위젯에 반영
+      document.getElementById('time').textContent = `${hours}:${minutes}`;
+      document.getElementById('ampm').textContent = ampm;
+      document.getElementById('date').textContent = `${dayName} ${monthName} ${date}`;
+    }
+
+    updateClock();
+    setInterval(updateClock, 1000);
+  </script>
+</body>
+</html>
